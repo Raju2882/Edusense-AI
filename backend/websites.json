@@ -1,0 +1,7 @@
+[
+  { "category":"education", "name":"Coursera", "url":"https://www.coursera.org/", "desc":"Online courses and degrees from top universities and companies.", "logo":"frontend/img/website-icons/coursera.png" },
+  { "category":"news", "name":"BBC News", "url":"https://www.bbc.com/news", "desc":"Breaking news, features, analysis and sport from the BBC.", "logo":"frontend/img/website-icons/bbc.png" },
+  { "category":"programming", "name":"Stack Overflow", "url":"https://stackoverflow.com/", "desc":"A community-based Q&A website for professional and enthusiast programmers.", "logo":"frontend/img/website-icons/stackoverflow.png" },
+  { "category":"reference", "name":"Wikipedia", "url":"https://www.wikipedia.org/", "desc":"The free encyclopedia that anyone can edit.", "logo":"frontend/img/website-icons/wikipedia.png" },
+  { "category":"entertainment", "name":"YouTube", "url":"https://www.youtube.com/", "desc":"A video sharing service where users can create, upload, view, and share videos.", "logo":"frontend/img/website-icons/youtube.png" }
+]

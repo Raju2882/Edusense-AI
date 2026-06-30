@@ -1,0 +1,335 @@
+/* frontend/css/parent_dashboard.css */
+
+body {
+    font-family: 'Poppins', sans-serif;
+    background-color: #f4f7f6; /* Light greyish-blue background */
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.parent-dashboard-container {
+    max-width: 1300px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+h2 {
+    color: #2a7da6; /* Darker blue for titles */
+    text-align: center;
+    margin-bottom: 30px;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+}
+
+h2 .fas {
+    color: #5a9bd4; /* Lighter blue for icons */
+}
+
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr; /* Default to 3 columns */
+    gap: 25px;
+}
+
+.card {
+    background-color: #ffffff;
+    border-radius: 10px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 20px 25px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid #5a9bd4; /* Blue accent */
+}
+
+.card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card h3 {
+    color: #333;
+    font-size: 1.4em;
+    margin-bottom: 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid #eee;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+/* Specific Card Styles */
+.summary-card {
+    grid-column: span 3; /* Spans full width */
+    display: flex;
+    justify-content: space-around;
+    align-items: center;
+    flex-wrap: wrap;
+    background-color: #eaf3f8; /* Light blue background for summary */
+    border-left: none;
+    border: 1px solid #cceeff;
+    padding: 25px 30px;
+}
+
+.summary-card p {
+    margin: 5px 20px;
+    font-size: 1.1em;
+    color: #333;
+    font-weight: 500;
+}
+
+.summary-card p span {
+    font-weight: 700;
+    color: #2a7da6;
+}
+
+.summary-card .status {
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-weight: 600;
+    color: #fff;
+}
+
+.summary-card .status.completed { background-color: #28a745; } /* Green */
+.summary-card .status.partial { background-color: #ffc107; color: #333;} /* Yellow */
+.summary-card .status.missed { background-color: #dc3545; } /* Red */
+.summary-card .status.no-data { background-color: #6c757d; } /* Grey */
+
+
+.insight-cards-container {
+    grid-column: span 3; /* Spans full width for small insight cards */
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+    gap: 25px;
+}
+
+.insight-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    padding: 20px;
+    border-left: none; /* Remove left border accent for these */
+    background-color: #f8fcfd; /* Even lighter blue */
+    border: 1px solid #e0f2f7;
+}
+
+.insight-card i {
+    font-size: 2.5em;
+    margin-bottom: 10px;
+    color: #5a9bd4;
+}
+
+.insight-card p {
+    font-size: 0.9em;
+    color: #555;
+    margin-bottom: 5px;
+}
+
+.insight-card span {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: #2a7da6;
+}
+
+.insight-card .study-completion-icon { color: #28a745; }
+.insight-card .focus-minutes-icon { color: #ffc107; }
+.insight-card .streak-icon { color: #dc3545; }
+.insight-card .mood-icon { color: #17a2b8; }
+
+
+.chart-card {
+    grid-column: span 1; /* Each chart takes 1 column */
+    min-height: 300px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+}
+
+.alerts-card {
+    grid-column: span 1;
+}
+
+#alerts-list {
+    max-height: 250px;
+    overflow-y: auto;
+    padding-right: 10px; /* For scrollbar */
+}
+
+#alerts-list .alert-item {
+    background-color: #fff3cd; /* Light yellow for alerts */
+    border-left: 4px solid #ffc107;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 10px;
+    font-size: 0.9em;
+    color: #856404;
+}
+.alerts-card h3 .fas {
+    color: #ffc107;
+}
+
+
+.weekly-summary-card {
+    grid-column: span 1;
+}
+
+.weekly-summary-card p {
+    margin-bottom: 8px;
+    font-size: 1em;
+}
+.weekly-summary-card p span {
+    font-weight: 600;
+    color: #2a7da6;
+}
+
+.ai-insights-card {
+    grid-column: span 2; /* AI insights takes 2 columns */
+}
+.ai-insights-card h3 .fas {
+    color: #007bff;
+}
+
+.ai-insights-card ul, .suggestions-card ul {
+    list-style: none;
+    padding: 0;
+}
+
+.ai-insights-card ul li, .suggestions-card ul li {
+    background-color: #f8fcfd;
+    border-left: 3px solid #5a9bd4;
+    padding: 10px 15px;
+    border-radius: 5px;
+    margin-bottom: 8px;
+    font-size: 0.95em;
+    color: #555;
+}
+
+.suggestions-card {
+    grid-column: span 1; /* Suggestions takes 1 column */
+}
+.suggestions-card h3 .fas {
+    color: #28a745;
+}
+
+/* Welcome Message */
+.welcome-message {
+    background-color: #e6f7ff; /* Light blue */
+    color: #0056b3; /* Darker blue for text */
+    padding: 20px;
+    border-radius: 10px;
+    text-align: center;
+    margin-bottom: 30px;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.3em;
+    font-weight: 600;
+}
+
+.welcome-message p {
+    margin: 0;
+    display: flex;
+    align-items: center;
+}
+
+.welcome-message .fas {
+    font-size: 1.5em;
+    margin-right: 10px;
+    color: #007bff; /* Primary blue icon */
+}
+
+/* Specific styles for the new dashboard cards */
+.dashboard-card {
+    cursor: pointer;
+    border: 1px solid #e0e0e0;
+    border-radius: 15px; /* Rounded corners */
+    transition: all 0.3s ease;
+    background-color: #fff;
+}
+
+.dashboard-card:hover {
+    transform: translateY(-8px); /* Subtle hover effect */
+    box-shadow: 0 15px 30px rgba(0, 0, 0, 0.1); /* Slight shadow */
+}
+
+.dashboard-card .card-body {
+    padding: 30px;
+}
+
+.dashboard-card .card-title {
+    font-size: 1.7em;
+    font-weight: 700;
+    color: #333;
+    margin-bottom: 15px;
+}
+
+.dashboard-card .card-text {
+    font-size: 1.1em;
+    color: #666;
+    margin-bottom: 25px;
+}
+
+.dashboard-card .btn {
+    padding: 10px 25px;
+    font-size: 1.1em;
+    border-radius: 8px;
+}
+
+/* Responsive Design */
+@media (max-width: 1200px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr 1fr; /* 2 columns on medium screens */
+    }
+    .summary-card {
+        grid-column: span 2;
+    }
+    .ai-insights-card {
+        grid-column: span 2;
+    }
+    .suggestions-card {
+        grid-column: span 2;
+    }
+}
+
+@media (max-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: 1fr; /* 1 column on small screens */
+    }
+    .summary-card,
+    .insight-cards-container,
+    .chart-card,
+    .alerts-card,
+    .weekly-summary-card,
+    .ai-insights-card,
+    .suggestions-card {
+        grid-column: span 1; /* All cards span full width */
+    }
+    .parent-dashboard-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    .summary-card p {
+        margin: 5px 10px;
+        font-size: 1em;
+    }
+    h2 {
+        font-size: 1.5em;
+    }
+    .card h3 {
+        font-size: 1.2em;
+    }
+}

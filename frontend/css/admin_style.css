@@ -1,0 +1,229 @@
+/*
+    admin_style.css
+    Admin Dashboard Specific Styles
+*/
+
+/* General Layout */
+body {
+    margin: 0;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f8f9fa; /* Light gray background */
+    color: #333;
+}
+
+.admin-wrapper {
+    display: flex;
+    min-height: 100vh;
+}
+
+.admin-main-content {
+    margin-left: 250px; /* Should match sidebar width */
+    flex-grow: 1;
+    transition: margin-left 0.3s ease-in-out;
+}
+
+.admin-sidebar.collapsed + .admin-main-content {
+    margin-left: 70px; /* Adjust for collapsed sidebar */
+}
+
+.admin-content {
+    padding: 30px;
+    background-color: #ffffff;
+    margin: 20px;
+    border-radius: 8px;
+    box-shadow: 0 0 15px rgba(0, 0, 0, 0.05);
+}
+
+/* Dashboard Header Styles (Embedded in admin_header.php, but can be moved here if preferred) */
+/* .admin-header (styles are currently in admin_header.php) */
+
+/* Dashboard Sidebar Styles (Embedded in admin_sidebar.php, but can be moved here if preferred) */
+/* .admin-sidebar (styles are currently in admin_sidebar.php) */
+
+
+/* Dashboard Cards */
+.dashboard-title {
+    color: #2c3e50;
+    margin-bottom: 25px;
+    font-size: 28px;
+    font-weight: 600;
+    border-bottom: 2px solid #e0e0e0;
+    padding-bottom: 15px;
+}
+
+.dashboard-cards {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+    gap: 25px;
+    margin-top: 30px;
+}
+
+.dashboard-cards .card {
+    background-color: #ffffff;
+    padding: 25px;
+    border-radius: 8px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.08);
+    text-align: center;
+    text-decoration: none;
+    color: #333;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    min-height: 180px;
+}
+
+.dashboard-cards .card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.15);
+}
+
+.card-icon {
+    font-size: 48px;
+    color: #3498db; /* Blue icon */
+    margin-bottom: 15px;
+}
+
+.dashboard-cards .card h3 {
+    font-size: 20px;
+    margin-bottom: 10px;
+    color: #2c3e50;
+}
+
+.dashboard-cards .card p {
+    font-size: 14px;
+    color: #777;
+    line-height: 1.5;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .admin-sidebar {
+        width: 70px;
+    }
+
+    .admin-sidebar.collapsed {
+        width: 0; /* Fully collapse sidebar on small screens if desired */
+        display: none; /* Hide it completely */
+    }
+
+    .admin-main-content {
+        margin-left: 0;
+    }
+
+    .admin-header .admin-panel-title {
+        font-size: 18px;
+    }
+
+    .admin-header .header-right span {
+        display: none; /* Hide welcome message on small screens */
+    }
+
+    .toggle-sidebar-btn {
+        display: block; /* Ensure toggle button is visible */
+    }
+}
+
+/* Dark Mode Styles for Admin */
+html.dark-mode body {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+html.dark-mode .admin-header {
+    background-color: #1e1e1e;
+    color: #ecf0f1;
+}
+
+html.dark-mode .admin-sidebar,
+html.dark-mode .bg-dark {
+    background-color: #1e1e1e !important; /* Override inline styles if any */
+}
+
+html.dark-mode .admin-sidebar .nav-link,
+html.dark-mode .bg-dark .nav-link {
+    color: #adb5bd !important;
+}
+
+html.dark-mode .admin-sidebar .nav-link:hover,
+html.dark-mode .admin-sidebar .nav-link.active,
+html.dark-mode .bg-dark .nav-link:hover,
+html.dark-mode .bg-dark .nav-link.active {
+    background-color: #2c3e50 !important;
+    color: #ffffff !important;
+}
+
+html.dark-mode .admin-content {
+    background-color: #2c3e50;
+}
+
+html.dark-mode .dashboard-title {
+    color: #ffffff;
+    border-bottom-color: #444;
+}
+
+html.dark-mode .dashboard-cards .card {
+    background-color: #1e1e1e;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.4);
+}
+
+html.dark-mode .dashboard-cards .card h3 {
+    color: #ffffff;
+}
+
+html.dark-mode .dashboard-cards .card p {
+    color: #adb5bd !important;
+}
+
+/* For other admin pages like scholarships.php */
+html.dark-mode .flex-grow-1 {
+    background-color: #1a1a1a;
+    color: #e0e0e0;
+}
+
+html.dark-mode .flex-grow-1 h2 {
+    color: #ffffff;
+}
+
+html.dark-mode .card {
+    background-color: #2c3e50;
+    color: #e0e0e0;
+}
+
+html.dark-mode .card .card-body {
+    background-color: #2c3e50;
+    color: #e0e0e0;
+}
+
+html.dark-mode .table {
+    color: #e0e0e0;
+}
+
+html.dark-mode .table-striped>tbody>tr:nth-of-type(odd)>* {
+    background-color: rgba(255, 255, 255, 0.05);
+}
+
+html.dark-mode .table-hover>tbody>tr:hover>* {
+    background-color: rgba(255, 255, 255, 0.075);
+}
+
+html.dark-mode .modal-content {
+    background-color: #2c3e50;
+    color: #e0e0e0;
+}
+
+html.dark-mode .modal-header, html.dark-mode .modal-footer {
+    border-color: #444;
+}
+
+html.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+html.dark-mode .form-control,
+html.dark-mode .form-select {
+    background-color: #1e1e1e;
+    color: #e0e0e0;
+    border-color: #444;
+}

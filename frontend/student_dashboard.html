@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Dashboard - EduSynch</title>
+    <link rel="stylesheet" href="css/style.css">
+    <!-- FontAwesome for icons, or similar icon library -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+</head>
+<body>
+    <div class="dashboard-container">
+        <!-- Left Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-header">
+                <h3>EduSynch</h3>
+            </div>
+            <nav class="sidebar-nav">
+                <ul>
+                    <li><a href="#" class="active"><i class="fas fa-home"></i> Dashboard</a></li>
+                    <li><a href="#"><i class="fas fa-book"></i> My Study Plan</a></li>
+                    <li><a href="#"><i class="fas fa-clock"></i> Focus Timer</a></li>
+                    <li><a href="#"><i class="fas fa-chart-line"></i> Daily Insights</a></li>
+                    <li><a href="#"><i class="fas fa-brain"></i> Learning Style Report</a></li>
+                    <li><a href="#"><i class="fas fa-file-alt"></i> Study Materials</a></li>
+                    <li><a href="#"><i class="fas fa-bullhorn"></i> News & Updates</a></li>
+                    <li><a href="#"><i class="fas fa-user-friends"></i> Parent Sync</a></li>
+                    <li><a href="#"><i class="fas fa-cog"></i> Settings</a></li>
+                    <li><a href="#"><i class="fas fa-sign-out-alt"></i> Logout</a></li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Content Wrapper -->
+        <div class="main-content-wrapper">
+            <!-- Top Header -->
+            <header class="top-header">
+                <div class="header-search">
+                    <input type="text" placeholder="Search...">
+                    <i class="fas fa-search"></i>
+                </div>
+                <div class="header-actions">
+                    <i class="fas fa-bell"></i>
+                    <i class="fas fa-user-circle"></i>
+                </div>
+            </header>
+
+            <!-- Main Content Area -->
+            <main class="main-content">
+                <div class="dashboard-grid">
+                    <!-- Welcome Banner -->
+                    <div class="card welcome-banner">
+                        <div class="welcome-text">
+                            <h3>Welcome back, [Student Name]!</h3>
+                            <p>You're making great progress.</p>
+                            <div class="progress-bar-container">
+                                <div class="progress-bar" style="width: 75%;"></div>
+                            </div>
+                            <p>75% of this week's goals completed.</p>
+                            <button class="btn btn-primary"><i class="fas fa-play-circle"></i> Start Study Session</button>
+                        </div>
+                    </div>
+
+                    <!-- Today’s Study Plan cards -->
+                    <div class="card study-plan-cards">
+                        <h3>Today's Study Plan</h3>
+                        <div class="plan-card">
+                            <h4>Math - Algebra</h4>
+                            <p>Chapter 3: Equations</p>
+                            <p>10:00 AM - 11:30 AM</p>
+                        </div>
+                        <div class="plan-card">
+                            <h4>History - World War II</h4>
+                            <p>Reading: The Eastern Front</p>
+                            <p>02:00 PM - 03:00 PM</p>
+                        </div>
+                    </div>
+
+                    <!-- Focus Timer module -->
+                    <div class="card focus-timer-module">
+                        <h3>Focus Timer</h3>
+                        <div class="timer-display">25:00</div>
+                        <div class="timer-controls">
+                            <button class="btn btn-secondary"><i class="fas fa-play"></i> Start</button>
+                            <button class="btn btn-secondary"><i class="fas fa-pause"></i> Pause</button>
+                            <button class="btn btn-secondary"><i class="fas fa-stop"></i> Stop</button>
+                        </div>
+                    </div>
+
+                    <!-- Mood & Motivation panel -->
+                    <div class="card mood-motivation-panel">
+                        <h3>Mood & Motivation</h3>
+                        <p>How are you feeling today?</p>
+                        <div class="mood-icons">
+                            <i class="far fa-frown fa-2x"></i>
+                            <i class="far fa-meh fa-2x"></i>
+                            <i class="far fa-smile fa-2x"></i>
+                            <i class="far fa-grin fa-2x"></i>
+                        </div>
+                        <p class="motivation-quote">"The only way to do great work is to love what you do."</p>
+                    </div>
+
+                    <!-- Daily Insights graph -->
+                    <div class="card daily-insights-graph">
+                        <h3>Daily Insights</h3>
+                        <p>[Graph Placeholder - e.g., study time vs. subject]</p>
+                        <canvas id="dailyInsightsChart"></canvas>
+                    </div>
+
+                    <!-- Learning Style report shortcut -->
+                    <div class="card learning-style-shortcut">
+                        <h3>Learning Style Report</h3>
+                        <p>Discover your optimal learning methods.</p>
+                        <button class="btn btn-tertiary">View Report</button>
+                    </div>
+
+                    <!-- Streak & Discipline section -->
+                    <div class="card streak-discipline-section">
+                        <h3>Streak & Discipline</h3>
+                        <p>🔥 7-day study streak!</p>
+                        <p>Achieved 85% of weekly goals.</p>
+                    </div>
+
+                    <!-- Calendar with exams -->
+                    <div class="card calendar-exams">
+                        <h3>Upcoming Exams</h3>
+                        <div class="calendar-display">
+                            <!-- Simple calendar representation -->
+                            <p>Dec 10: Math Midterm</p>
+                            <p>Dec 15: History Essay Due</p>
+                        </div>
+                    </div>
+
+                    <!-- Right-side advisory insights (can be part of the main grid or a separate column) -->
+                    <div class="card advisory-insights">
+                        <h3>Advisory Insights</h3>
+                        <p>Recommendation: Review Algebra concepts before your midterm.</p>
+                        <p>Tip: Break down large tasks into smaller, manageable steps.</p>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <script src="js/main.js"></script>
+    <!-- Chart.js for graphs if used -->
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+    <script>
+        // Example Chart.js initialization (placeholder)
+        const ctx = document.getElementById('dailyInsightsChart');
+        if (ctx) {
+            new Chart(ctx, {
+                type: 'bar',
+                data: {
+                    labels: ['Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat', 'Sun'],
+                    datasets: [{
+                        label: 'Study Hours',
+                        data: [2, 3, 1.5, 4, 2.5, 1, 0.5],
+                        backgroundColor: 'rgba(75, 192, 192, 0.6)',
+                        borderColor: 'rgba(75, 192, 192, 1)',
+                        borderWidth: 1
+                    }]
+                },
+                options: {
+                    responsive: true,
+                    maintainAspectRatio: false,
+                    scales: {
+                        y: {
+                            beginAtZero: true
+                        }
+                    }
+                }
+            });
+        }
+    </script>
+</body>
+</html>

@@ -1,0 +1,306 @@
+/* General Body and Container Styles */
+.government-exam-prep-container {
+    padding: 30px 15px;
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+/* Page Title */
+.page-title {
+    color: #003366; /* Darker blue for main title */
+    margin-top: 20px;
+    margin-bottom: 40px !important;
+    text-align: center;
+    font-size: 2.5rem; /* Adjust as needed */
+}
+
+/* Card Styles - Reusing existing patterns from style.css */
+.card-container .card {
+    background: #ffffff;
+    border-radius: 15px; /* Rounded corners for cards */
+    padding: 30px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08); /* Softer, larger shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: none; /* Remove default card border */
+}
+
+.card-container .card:hover {
+    transform: translateY(-8px); /* Lift card on hover */
+    box-shadow: 0 12px 25px rgba(0, 0, 0, 0.15);
+}
+
+.card-container .card-title {
+    color: #004080; /* Dark blue for card titles */
+    font-weight: 600;
+    margin-bottom: 25px;
+}
+
+/* Form-specific styling */
+.form-label {
+    font-weight: 500;
+    color: #555;
+}
+
+.form-select,
+.form-control {
+    border-radius: 8px;
+    border-color: #cce7f0;
+    box-shadow: none;
+    transition: border-color 0.3s ease;
+}
+
+.form-select:focus,
+.form-control:focus {
+    border-color: #007bff;
+    box-shadow: 0 0 0 0.25rem rgba(0, 123, 255, 0.25);
+    outline: none;
+}
+
+.btn-primary-blue {
+    background-color: #007bff; /* Bootstrap's primary blue */
+    border-color: #007bff;
+    color: white;
+    border-radius: 25px; /* More rounded button */
+    padding: 12px 25px;
+    font-size: 1.1rem;
+    transition: background-color 0.3s ease, border-color 0.3s ease, transform 0.3s ease;
+}
+
+.btn-primary-blue:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+    transform: translateY(-2px);
+}
+
+/* Text alignment for section titles within cards */
+.card-container h2.card-title {
+    text-align: center;
+}
+
+/* Grid layout for cards - general */
+.row.g-4 {
+    --bs-gutter-x: 1.5rem;
+    --bs-gutter-y: 1.5rem;
+}
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .page-title {
+        font-size: 1.8rem;
+    }
+
+    .card-container .card {
+        padding: 20px;
+    }
+
+    .btn-primary-blue {
+        font-size: 1rem;
+        padding: 10px 20px;
+    }
+    #yearlyExamRecommendationsSection .col-md-3 {
+        width: 100%; /* Full width on small screens */
+    }
+    #yearlyExamRecommendationsSection .d-flex {
+        flex-direction: column;
+        align-items: center !important;
+    }
+    #yearlyExamRecommendationsSection h2.card-title {
+        margin-bottom: 1rem !important; /* Add space below title */
+    }
+}
+
+/* Specific styles for output sections (initially hidden) */
+.study-plan-output-section,
+.website-recommendations-section,
+.ai-tool-recommendations-section,
+.success-failure-analysis-section,
+.exam-benefits-section,
+.ai-study-tips-section {
+    /* These sections are hidden by default and will be shown by JS */
+}
+
+/* Table styling for study plan */
+.study-plan-output-section .table {
+    margin-top: 20px;
+    border-collapse: separate;
+    border-spacing: 0;
+    border-radius: 10px;
+    overflow: hidden; /* Ensures rounded corners apply to content */
+}
+
+.study-plan-output-section .table th,
+.study-plan-output-section .table td {
+    padding: 12px 15px;
+    vertical-align: middle;
+}
+
+.study-plan-output-section .table thead th {
+    background-color: #007bff;
+    color: white;
+    border-bottom: none;
+}
+
+.study-plan-output-section .table tbody tr:nth-of-type(odd) {
+    background-color: #f8f9fa;
+}
+
+.study-plan-output-section .table tbody tr:hover {
+    background-color: #e2f4ff;
+}
+
+.study-plan-output-section .progress {
+    height: 10px;
+    border-radius: 5px;
+    background-color: #e9ecef;
+}
+
+.study-plan-output-section .progress-bar {
+    background-color: #28a745; /* Success green */
+    border-radius: 5px;
+}
+
+/* Recommendation Cards (Website, AI Tools, Benefits, Tips) */
+.recommendation-card {
+    background: #f8fcff; /* Lighter background for these cards */
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+    height: 100%;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    text-align: center;
+    border: 1px solid #e0f2f7;
+}
+
+.recommendation-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+    background-color: #f5f5f5; /* Light gray on hover */
+}
+
+.recommendation-card .icon {
+    width: 50px;
+    height: 50px;
+    margin-bottom: 15px;
+    filter: invert(30%) sepia(70%) saturate(2000%) hue-rotate(190deg) brightness(90%); /* Consistent icon tint */
+}
+
+.recommendation-card h5 {
+    color: #004080;
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+.recommendation-card p {
+    font-size: 0.9rem;
+    color: #666;
+    flex-grow: 1; /* Allow description to take available space */
+}
+
+.recommendation-card .btn {
+    margin-top: 15px;
+    width: 80%;
+}
+
+/* Success/Failure Analysis Section */
+.success-failure-analysis-section #analysisContent p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+}
+
+.success-failure-analysis-section #analysisContent strong {
+    color: #003366;
+}
+
+.success-failure-analysis-section #analysisContent ul {
+    list-style-type: disc;
+    padding-left: 20px;
+    color: #555;
+}
+
+.success-failure-analysis-section #analysisContent li {
+    margin-bottom: 5px;
+}
+
+/* New Dashboard Styles */
+.btn-primary {
+    background-color: #007bff;
+    border-color: #007bff;
+    font-weight: 600;
+}
+
+.btn-primary:hover {
+    background-color: #0056b3;
+    border-color: #004085;
+}
+
+.list-group-flush .list-group-item {
+    background-color: transparent;
+    border-color: #e9ecef;
+}
+
+#subjectSyllabusContainer {
+    border: 2px dashed #ced4da;
+    text-align: center;
+    padding: 2rem;
+    transition: border-color 0.3s;
+}
+
+#subjectSyllabusContainer:hover {
+    border-color: #007bff;
+}
+
+/* Styles for Yearly Government Exam Recommendation Cards */
+.exam-recommendation-card {
+    background-color: #fdfdff; /* Very light background */
+    border: 1px solid #e9eef2;
+    border-radius: 12px;
+    padding: 20px;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.04);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    height: 100%;
+}
+
+.exam-recommendation-card:hover {
+    transform: translateY(-6px);
+    box-shadow: 0 10px 20px rgba(0, 0, 0, 0.08);
+}
+
+.exam-recommendation-card .card-title {
+    font-size: 1.2rem;
+    font-weight: 700;
+    color: #003366;
+    margin-bottom: 10px;
+}
+
+.exam-recommendation-card .card-text strong {
+    color: #333;
+}
+
+.exam-recommendation-card .badge {
+    font-size: 0.85em;
+    padding: 0.4em 0.8em;
+    border-radius: 0.3rem;
+}
+
+.exam-recommendation-card .badge.bg-danger {
+    background-color: #dc3545 !important; /* Bootstrap danger red */
+}
+
+.exam-recommendation-card .badge.bg-success {
+    background-color: #28a745 !important; /* Bootstrap success green */
+}
+
+.exam-recommendation-card .btn-outline-primary {
+    color: #007bff;
+    border-color: #007bff;
+}
+
+.exam-recommendation-card .btn-outline-primary:hover {
+    background-color: #007bff;
+    color: #fff;
+}

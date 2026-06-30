@@ -1,0 +1,1614 @@
+/* General Body & Typography */
+body {
+    font-family: 'Poppins', sans-serif; /* Modern, clean sans-serif font */
+    margin: 0;
+    padding: 0;
+    line-height: 1.6;
+    color: #ffffff;
+    background-color: #8fa5e5;
+    -webkit-font-smoothing : antialiased;
+    -moz-osx-font-smoothing : grayscale;
+}
+
+h1, h2, h3, h4, h5, h6 {
+    color: #ffffff; /* Darker tone for headings */
+    margin-top: 0;
+    margin-bottom: 0.5rem;
+    font-weight: 600;
+}
+
+a {
+    text-decoration: none;
+    color: #ADD8E6; /* A vibrant blue for links */
+}
+
+a:hover {
+    color: #B0E0E6; /* Slightly darker on hover */
+}
+
+/* Dashboard Layout */
+/* Dashboard Layout */
+.dashboard-container {
+    display: flex;
+    min-height: 100vh;
+    background-color: #4169E1; /* Very light grey background for the entire dashboard area */
+}
+
+/* Sidebar */
+.sidebar {
+    width: 250px; /* Fixed width for desktop */
+    background-color: #ffffff; /* White background for sidebar */
+    box-shadow: 2px 0 15px rgba(0, 0, 0, 0.08); /* More pronounced shadow */
+    padding: 20px 0;
+    display: flex;
+    flex-direction: column;
+    position: sticky; /* Keep sidebar fixed when scrolling main content */
+    top: 0;
+    height: 100vh; /* Full height */
+    overflow-y: auto; /* Allow scrolling if content overflows */
+    transition: width 0.3s ease, background-color 0.3s ease;
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+    z-index: 1000; /* Ensure sidebar is above other content */
+}
+
+.sidebar-header {
+    padding: 15px 20px;
+    margin-bottom: 20px;
+    text-align: center;
+    border-bottom: 1px solid #eee; /* Subtle separator */
+}
+
+.sidebar-header h3 {
+    color: #34495e; /* Dark blue for logo/title */
+    font-size: 1.9rem;
+    font-weight: 700;
+}
+
+.sidebar-nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.sidebar-nav li {
+    margin-bottom: 8px; /* More space between items */
+}
+
+.sidebar-nav a {
+    display: flex;
+    align-items: center;
+    padding: 14px 25px; /* Increased padding */
+    color: #555;
+    text-decoration: none;
+    font-size: 1.05rem;
+    font-weight: 500;
+    transition: all 0.3s ease;
+    border-radius: 0 25px 25px 0; /* Rounded only on the right side */
+    margin-right: 15px; /* Space from right edge */
+}
+
+.sidebar-nav a:hover {
+    background-color: #e8f5fe; /* Lighter blue background on hover */
+    color: #3498db; /* Link blue text */
+    transform: translateX(8px); /* More pronounced slide effect */
+    box-shadow: 0 4px 12px rgba(52, 152, 219, 0.2); /* More vibrant shadow on hover */
+}
+
+.sidebar-nav a.active {
+    background-color: #3498db; /* Solid blue for active item */
+    color: #ffffff;
+    transform: translateX(8px);
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+.sidebar-nav a i {
+    margin-right: 18px; /* More space between icon and text */
+    font-size: 1.3rem; /* Slightly larger icon */
+    width: 25px;
+    text-align: center;
+}
+
+.main-content-wrapper {
+    flex-grow: 1;
+    display: flex;
+    flex-direction: column;
+    overflow-x: hidden;
+}
+
+.top-header {
+    background-color: #ffffff;
+    padding: 15px 30px;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.05);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    position: sticky;
+    top: 0;
+    z-index: 999; /* Ensure header is above sidebar content */
+    border-bottom: 1px solid #f0f0f0;
+}
+
+.header-search {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.header-search input {
+    padding: 10px 15px 10px 40px;
+    border: 1px solid #dcdcdc; /* Lighter border */
+    border-radius: 25px;
+    font-size: 0.95rem;
+    width: 280px; /* Slightly larger default width */
+    transition: width 0.3s ease, border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.header-search input:focus {
+    width: 350px; /* Expands more on focus */
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2); /* Soft focus ring */
+    outline: none;
+}
+
+.header-search i {
+    position: absolute;
+    left: 15px;
+    color: #999; /* Muted icon color */
+    font-size: 1.1rem;
+}
+
+.header-actions {
+    display: flex;
+    align-items: center;
+    gap: 25px; /* More space between icons */
+}
+
+.header-actions i {
+    font-size: 1.5rem; /* Slightly larger icons */
+    color: #555;
+    cursor: pointer;
+    transition: color 0.2s ease, transform 0.2s ease;
+}
+
+.header-actions i:hover {
+    color: #3498db;
+    transform: translateY(-2px); /* Subtle lift on hover */
+}
+
+.main-content {
+    flex-grow: 1;
+    padding: 30px;
+    background-color: #4169E1; /* Match dashboard-container background */
+}
+
+/* Dashboard Grid */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* Default 1 column on small screens, adjusts */
+    gap: 25px;
+}
+
+/* Medium screens and up (e.g., tablets) */
+@media (min-width: 768px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); /* At least two columns */
+        gap: 30px;
+    }
+    .welcome-banner {
+        grid-column: span 2; /* Occupy two columns on medium screens */
+    }
+    .daily-insights-graph {
+        grid-column: span 2; /* Make the graph span two columns for better visibility */
+    }
+}
+
+/* Large screens and up (e.g., desktops) */
+@media (min-width: 1024px) {
+    .dashboard-grid {
+        grid-template-columns: repeat(4, 1fr); /* Four columns on large screens */
+        gap: 35px;
+    }
+    /* Specific overrides for certain cards */
+    .welcome-banner {
+        grid-column: span 4; /* Occupy all four columns */
+    }
+    .daily-insights-graph {
+        grid-column: span 2; /* These take two columns */
+    }
+    .calendar-exams {
+        grid-column: span 2;
+    }
+    .advisory-insights {
+        grid-column: span 2;
+    }
+}
+/* Existing styles that were not relevant to the student dashboard layout have been removed. */
+/* Specifically, removed #wrapper, #sidebar-wrapper, #page-content-wrapper styles. */
+
+/* Card Styling - General */
+.card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 30px; /* Increased padding */
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08); /* Softer, larger shadow */
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    display: flex;
+    flex-direction: column;
+    position: relative;
+    overflow: hidden;
+}
+
+.card:hover {
+    transform: translateY(-5px); /* More pronounced lift */
+    box-shadow: 0 15px 35px rgba(0, 0, 0, 0.15); /* More pronounced shadow */
+}
+
+.card h3 {
+    font-size: 1.5rem; /* Slightly larger card titles */
+    margin-bottom: 20px; /* More space */
+    color: #34495e; /* Consistent dark blue for titles */
+    border-bottom: 1px solid #f0f0f0; /* Subtle separator for title */
+    padding-bottom: 15px;
+    font-weight: 600;
+}
+
+.card p {
+    font-size: 1.0rem; /* Slightly larger body text */
+    color: #666;
+    margin-bottom: 12px;
+}
+
+/* Buttons - General */
+.btn {
+    padding: 12px 25px; /* More padding */
+    border-radius: 30px; /* More rounded */
+    border: none;
+    font-size: 1.0rem;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 500;
+    text-transform: capitalize; /* Capitalize first letter */
+    letter-spacing: 0.5px;
+}
+
+.btn i {
+    margin-right: 10px; /* More space */
+}
+
+.btn-primary {
+    background-color: #2ecc71; /* Success green */
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+}
+
+.btn-primary:hover {
+    background-color: #27ae60;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+}
+
+.btn-secondary {
+    background-color: #3498db; /* Primary blue */
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+    margin-right: 10px;
+}
+
+.btn-secondary:hover {
+    background-color: #2980b9;
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+}
+
+.btn-tertiary {
+    background-color: #f39c12; /* Orange for emphasis */
+    color: #ffffff; /* White text for better contrast */
+    box-shadow: 0 4px 15px rgba(243, 156, 18, 0.4);
+}
+
+.btn-tertiary:hover {
+    background-color: #e67e22;
+    box-shadow: 0 6px 20px rgba(243, 156, 18, 0.6);
+}
+
+.btn-primary-green {
+    background-color: #2ecc71; /* Success green */
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(46, 204, 113, 0.4);
+}
+
+.btn-primary-green:hover {
+    background-color: #27ae60;
+    box-shadow: 0 6px 20px rgba(46, 204, 113, 0.6);
+}
+
+.btn-primary-blue {
+    background-color: #3498db; /* Primary blue */
+    color: #ffffff;
+    box-shadow: 0 4px 15px rgba(52, 152, 219, 0.4);
+}
+
+.btn-primary-blue:hover {
+    background-color: #2980b9;
+    box-shadow: 0 6px 20px rgba(52, 152, 219, 0.6);
+}
+
+
+
+/* Study Plan Cards */
+.study-plan-cards {
+    grid-column: span 1;
+}
+
+.plan-card {
+    background-color: #fcfcfc; /* Very light background for nested cards */
+    border-left: 5px solid #2ecc71; /* Green accent */
+    padding: 18px; /* More padding */
+    border-radius: 10px; /* More rounded */
+    margin-bottom: 12px; /* More space */
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.plan-card:hover {
+    transform: translateY(-3px);
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+}
+
+.plan-card h4 {
+    color: #34495e;
+    font-size: 1.15rem;
+    margin-bottom: 8px;
+}
+
+.plan-card p {
+    margin-bottom: 6px;
+    font-size: 0.95rem;
+    color: #666;
+}
+
+.plan-card .task-time {
+    font-size: 0.85rem;
+    color: #888;
+    margin-bottom: 0; /* Remove extra margin */
+}
+
+/* Styling for completed tasks */
+.plan-card.completed-task {
+    background-color: #e6ffe6; /* Very light green */
+    border-left: 5px solid #a5d6a7; /* Lighter green border */
+    opacity: 0.8;
+}
+
+.plan-card.completed-task h4,
+.plan-card.completed-task p {
+    text-decoration: line-through;
+    color: #6c757d;
+}
+
+/* Focus Timer */
+.focus-timer-module {
+    text-align: center;
+}
+
+.timer-display {
+    font-size: 3.8rem; /* Larger timer */
+    font-weight: 700;
+    color: #3498db; /* Blue for timer */
+    margin: 25px 0;
+    letter-spacing: 3px;
+    background: #ecf0f1; /* Light background for display */
+    padding: 10px 20px;
+    border-radius: 10px;
+    display: inline-block; /* Fit content */
+}
+
+.timer-controls {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+}
+
+/* Mood & Motivation */
+.mood-motivation-panel .mood-icons {
+    display: flex;
+    justify-content: space-around;
+    margin: 25px 0; /* More vertical space */
+}
+
+.mood-motivation-panel .mood-icons i {
+    font-size: 3rem; /* Larger mood icons */
+    color: #ccc;
+    cursor: pointer;
+    transition: color 0.3s ease, transform 0.2s ease;
+}
+
+.mood-motivation-panel .mood-icons i:hover {
+    color: #f39c12; /* Orange for interaction */
+    transform: scale(1.1); /* Subtle grow on hover */
+}
+
+.mood-motivation-panel .motivation-quote {
+    font-style: italic;
+    color: #7f8c8d; /* Muted grey for quote */
+    margin-top: 20px;
+    font-size: 1rem;
+}
+
+/* Daily Insights */
+.daily-insights-graph {
+    min-height: 280px; /* Ensure graph has space */
+    position: relative;
+}
+
+#dailyInsightsChart {
+    max-height: 250px; /* Max height for chart */
+    width: 100%;
+}
+
+/* Calendar with exams */
+.calendar-exams .calendar-display p {
+    background-color: #fefefe;
+    border-left: 4px solid #e74c3c; /* Red accent for exams */
+    padding: 12px 18px;
+    margin-bottom: 10px;
+    border-radius: 8px;
+    font-size: 0.95rem;
+    box-shadow: 0 1px 5px rgba(0,0,0,0.03);
+}
+
+/* Advisory Insights */
+.advisory-insights p {
+    border-left: 4px solid #9b59b6; /* Purple accent for insights */
+    padding-left: 15px;
+    margin-bottom: 12px;
+    font-style: italic;
+    color: #555;
+}
+
+/* Responsive adjustments for Dashboard Layout */
+/* Small screens (less than 768px) - Mobile */
+@media (max-width: 767.98px) {
+    .dashboard-container {
+        flex-direction: column; /* Stack sidebar and main content vertically */
+    }
+
+    .sidebar {
+        width: 100%; /* Full width for sidebar */
+        height: auto; /* Height adapts to content */
+        position: relative; /* Allow it to flow with the document */
+        padding: 10px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05); /* Subtle shadow on bottom */
+        flex-direction: row; /* Display nav items horizontally */
+        justify-content: space-around; /* Distribute items evenly */
+    }
+
+    .sidebar-header {
+        display: none; /* Hide header on small screens */
+    }
+
+    .sidebar-nav ul {
+        display: flex;
+        justify-content: space-around;
+        width: 100%;
+    }
+
+    .sidebar-nav li {
+        margin-bottom: 0;
+    }
+
+    .sidebar-nav a {
+        flex-direction: column; /* Stack icon and text */
+        padding: 8px 5px;
+        font-size: 0.75rem; /* Smaller text */
+        margin: 0;
+        border-radius: 0;
+        text-align: center;
+    }
+
+    .sidebar-nav a i {
+        margin-right: 0;
+        margin-bottom: 5px;
+        font-size: 1.1rem;
+    }
+
+    .main-content-wrapper {
+        margin-left: 0; /* No margin from sidebar */
+    }
+
+    .top-header {
+        padding: 10px 15px;
+        flex-wrap: wrap; /* Allow items to wrap */
+        gap: 10px;
+    }
+
+    .header-search {
+        flex-grow: 1; /* Search bar takes more space */
+        order: 2; /* Move search below actions */
+        width: 100%;
+    }
+
+    .header-search input {
+        width: 100%; /* Full width search input */
+    }
+    
+    .header-actions {
+        order: 1; /* Actions above search */
+        width: 100%;
+        justify-content: flex-end; /* Align actions to the right */
+        gap: 15px;
+    }
+
+    .main-content {
+        padding: 15px;
+    }
+}
+
+/* Medium screens (768px to 991.98px) - Tablet */
+@media (min-width: 768px) and (max-width: 991.98px) {
+    .sidebar {
+        width: 80px; /* Collapsed sidebar width */
+        align-items: center; /* Center items for icon-only display */
+    }
+
+    .sidebar-header h3 {
+        display: none; /* Hide text logo */
+    }
+
+    .sidebar-nav a {
+        justify-content: center; /* Center icon */
+        padding: 12px 0; /* Adjust padding */
+        margin: 0 5px;
+    }
+
+    .sidebar-nav a span { /* Hide text, show only icon */
+        display: none;
+    }
+
+    .sidebar-nav a i {
+        margin-right: 0;
+    }
+
+    .main-content-wrapper {
+        margin-left: 80px; /* Adjust main content margin */
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+}
+
+/* Large screens (992px and up) - Desktop */
+@media (min-width: 992px) {
+    .sidebar {
+        width: 250px; /* Full sidebar width */
+    }
+    .main-content-wrapper {
+        margin-left: 0; /* No explicit margin needed, flex handles it */
+    }
+}
+
+
+/* Smart Adviser Page Specific Styles */
+.smart-adviser-heading {
+    color: #007bff; /* Primary blue */
+    font-weight: 700;
+    margin-bottom: 3rem;
+}
+
+.smart-adviser-search-bar {
+    border-radius: 25px;
+    padding: 12px 20px;
+    border: 1px solid #ced4da;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+    transition: all 0.3s ease;
+}
+
+.smart-adviser-search-bar:focus {
+    border-color: #007bff;
+    box-shadow: 0 4px 12px rgba(0, 123, 255, 0.2);
+    outline: none;
+}
+
+.section-heading {
+    color: #007bff; /* Light blue for section headings */
+    font-weight: 600;
+    position: relative;
+    padding-bottom: 10px;
+    margin-bottom: 2rem;
+}
+
+.section-heading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 60px;
+    height: 3px;
+    background-color: #007bff;
+    border-radius: 2px;
+}
+
+/* Card description ellipsis for consistent height */
+.card-description {
+    overflow: hidden;
+    display: -webkit-box;
+    -webkit-line-clamp: 3; /* Limit to 3 lines */
+    -webkit-box-orient: vertical;
+    min-height: 70px; /* Ensure consistent height for description area */
+}
+
+/* Feature icon (from smart-study-adviser section, reused here) */
+.feature-icon {
+    width: 60px; /* Slightly smaller for tool/website cards */
+    height: 60px;
+    object-fit: contain; /* Ensure logos fit */
+}
+
+/* Custom button styles are already defined in previous steps (.btn-primary-green, .btn-primary-blue) */
+
+/* Responsive adjustments */
+@media (max-width: 768px) {
+    .smart-adviser-heading {
+        font-size: 2rem;
+    }
+    .section-heading {
+        font-size: 1.5rem;
+    }
+    .smart-adviser-search-bar {
+        padding: 10px 15px;
+    }
+    .feature-icon {
+        width: 50px;
+        height: 50px;
+    }
+    .card-description {
+        min-height: auto; /* Allow height to adjust on smaller screens */
+    }
+}
+
+/* Category Selection Cards */
+.category-card {
+    cursor: pointer;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border: 1px solid #e0e0e0; /* Subtle border */
+}
+
+.category-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+.category-card img {
+    width: 80px;
+    height: 80px;
+    object-fit: contain;
+    margin-bottom: 15px;
+}
+
+/* Ensure category views are hidden by default and can be flex/block */
+.category-view {
+    display: none;
+}
+
+/* Morning Habit Booster Styles */
+.morning-booster-card {
+    background-color: #4169E1; /* Very light blue/white */
+    border-radius: 18px; /* Rounded corners */
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    padding: 30px;
+    margin-top: 20px;
+    border: 1px solid #e3f2fd; /* Light blue border */
+}
+
+.morning-booster-card .card-title {
+    color: #2196f3; /* A vibrant blue for the title */
+    font-weight: 700;
+    font-size: 1.8rem;
+    margin-bottom: 10px;
+}
+
+.morning-booster-card .card-text.text-muted {
+    color: #607d8b !important; /* Muted grey-blue for subheading */
+    font-size: 1.1rem;
+    margin-bottom: 30px;
+}
+
+/* Custom styles for habit cards and sections */
+.habit-card {
+    border-radius: 10px;
+    transition: all 0.3s ease-in-out;
+    box-shadow: 0 4px 8px rgba(0, 0, 0, 0.05);
+}
+.habit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+}
+.habit-card .card-body {
+    padding: 1.5rem;
+}
+.habit-card .card-title {
+    font-size: 1.25rem;
+    margin-bottom: 0.75rem;
+}
+.habit-card .card-text {
+    font-size: 0.9rem;
+    min-height: 40px; /* Ensure consistent height for descriptions */
+}
+.mark-completed-btn {
+    margin-top: 1rem;
+}
+.progress {
+    height: 8px;
+    margin-top: 0.5rem;
+}
+.progress-bar {
+    font-size: 0.6rem;
+    line-height: 8px;
+}
+
+/* Adjustments for the main booster card body and section spacing */
+.morning-booster-card .card-body {
+    padding: 2.5rem; /* Increased padding for wider container */
+}
+#mood-checker-section {
+    margin-top: 2rem; /* Added margin for separation */
+}
+#ai-health-tips {
+    margin-top: 2rem; /* Added margin for separation */
+}
+
+.habit-card {
+    border-radius: 15px; /* Rounded habit cards */
+    border: 1px solid #e0f2f1; /* Soft green border */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+}
+
+.habit-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.1);
+}
+
+.habit-card .card-body {
+    padding: 20px;
+}
+
+.habit-card i {
+    font-size: 2.2rem;
+    margin-bottom: 15px;
+    color: #4CAF50; /* Soft green for icons by default */
+}
+
+.habit-card .card-title {
+    font-size: 1.2rem;
+    font-weight: 600;
+    color: #333;
+}
+
+.habit-card .card-text {
+    font-size: 0.9rem;
+    color: #777;
+    min-height: 40px; /* Ensure consistent height for descriptions */
+}
+
+.mark-completed-btn {
+    background-color: #81c784; /* Light green for complete button */
+    border-color: #81c784;
+    color: #ffffff;
+    font-size: 0.85rem;
+    padding: 6px 12px;
+    border-radius: 10px;
+    transition: background-color 0.3s ease, border-color 0.3s ease;
+}
+
+.mark-completed-btn:hover {
+    background-color: #66bb6a;
+    border-color: #66bb6a;
+}
+
+.mark-completed-btn.completed {
+    background-color: #a5d6a7; /* Lighter green when completed */
+    border-color: #a5d6a7;
+    cursor: not-allowed;
+}
+
+/* Progress bar in habit cards */
+.habit-card .progress {
+    height: 8px;
+    margin-top: 15px;
+    background-color: #e8f5e9; /* Very light green */
+    border-radius: 5px;
+}
+
+.habit-card .progress-bar {
+    background-color: #4CAF50; /* Main green for progress */
+    border-radius: 5px;
+    transition: width 0.5s ease-in-out;
+}
+
+/* Mood Checker */
+#mood-checker-section h5 {
+    color: #3f51b5; /* Indigo for mood question */
+    font-weight: 600;
+    margin-bottom: 20px;
+}
+
+.mood-options .mood-btn {
+    font-size: 0.95rem;
+    padding: 8px 18px;
+    border-radius: 20px;
+    border: 1px solid #90caf9; /* Light blue border */
+    color: #2196f3; /* Light blue text */
+    background-color: #e3f2fd; /* Very light blue background */
+    transition: all 0.3s ease;
+}
+
+.mood-options .mood-btn:hover,
+.mood-options .mood-btn.selected {
+    background-color: #2196f3;
+    color: #ffffff;
+    border-color: #2196f3;
+    box-shadow: 0 4px 10px rgba(33, 150, 243, 0.3);
+}
+
+#mood-suggestion.alert {
+    border-radius: 12px;
+    background-color: #e0f7fa; /* Cyan light for suggestions */
+    border-color: #80deea;
+    color: #00838f;
+    font-size: 1rem;
+    padding: 15px 20px;
+}
+
+/* AI Health Tips */
+#ai-health-tips {
+    background-color: #f1f8e9; /* Light green for AI tips card */
+    border-radius: 15px;
+    border: 1px solid #c8e6c9;
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    padding: 20px;
+    text-align: left;
+}
+
+#ai-health-tips h6 {
+    color: #388e3c; /* Dark green for AI tip title */
+    font-weight: 600;
+    margin-bottom: 10px;
+}
+
+#ai-health-tips p {
+    color: #424242;
+    font-size: 0.95rem;
+    line-height: 1.5;
+}
+
+/* Styles for AI Tools Categorization */
+.category-section {
+    margin-bottom: 2.5rem;
+    padding-top: 1rem;
+}
+
+.category-heading {
+    color: #0f0f0f; /* Darker blue for category headings */
+    font-size: 1.8rem;
+    font-weight: 700;
+    margin-bottom: 2rem;
+    position: relative;
+    padding-bottom: 0.5rem;
+}
+
+.category-heading::after {
+    content: '';
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: 0;
+    width: 80px;
+    height: 4px;
+    background-color: #007bff; /* Accent blue underline */
+    border-radius: 2px;
+}
+
+.ai-tool-card {
+    border: 1px solid #e0f2f7 !important; /* Light blue border */
+    background-color: #ffffff !important; /* White background */
+    transition: all 0.3s ease;
+}
+
+.ai-tool-card:hover {
+    border-color: #90caf9; /* Lighter blue on hover */
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.1);
+}
+/* AI Tools Page Specific Styles */
+.ai-tools-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #e6f2ff; /* Light background for the whole page */
+}
+
+.ai-tools-sidebar {
+    width: 280px;
+    background-color: #d6e4ff !important; /* Force light blue background */
+    color: #333;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed; /* Fixed sidebar */
+    height: 100%;
+    overflow-y: auto; /* Scrollable sidebar if content is long */
+    padding-top: 70px; /* Adjust for navbar height */
+}
+
+.ai-tools-sidebar .sidebar-header {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(0, 86, 179, 0.1);
+}
+
+.ai-tools-sidebar .sidebar-header h4 {
+    color: #003366; /* Dark blue for sidebar header */
+    font-weight: 600;
+}
+
+.ai-tools-sidebar .list-group-item {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.ai-tools-sidebar .category-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #0056b3;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 0 25px 25px 0; /* Rounded right edge */
+    margin-right: 10px;
+}
+
+.ai-tools-sidebar .category-link:hover,
+.ai-tools-sidebar .category-link.active {
+    background-color: #ffffff; /* White background on hover/active */
+    color: #0056b3; /* Darker blue text */
+    transform: translateX(5px); /* Subtle animation */
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.ai-tools-sidebar .category-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 15px;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.2)); /* Subtle shadow for icons */
+}
+
+.ai-tools-main-content {
+    margin-left: 280px; /* Space for the fixed sidebar */
+    flex-grow: 1;
+    padding: 20px;
+    background-color: #e6f2ff; /* Light background for main content */
+}
+
+/* Responsive adjustments for AI Tools page */
+@media (max-width: 992px) {
+    .ai-tools-sidebar {
+        width: 80px;
+        padding-top: 60px;
+    }
+    .ai-tools-sidebar .sidebar-header h4 {
+        display: none; /* Hide text on small screens */
+    }
+    .ai-tools-sidebar .category-link {
+        justify-content: center;
+        padding: 12px 0;
+    }
+    .ai-tools-sidebar .category-link span { /* Hide category names */
+        display: none;
+    }
+    .ai-tools-sidebar .category-icon {
+        margin-right: 0;
+    }
+    .ai-tools-main-content {
+        margin-left: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .ai-tools-wrapper {
+        flex-direction: column;
+    }
+    .ai-tools-sidebar {
+        position: static; /* Stack sidebar on top */
+        width: 100%;
+        height: auto;
+        padding: 10px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border-radius: 0;
+        padding-top: 10px;
+    }
+    .ai-tools-sidebar .sidebar-header {
+        display: block; /* Show header for categories selection */
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    .ai-tools-sidebar .sidebar-header h4 {
+        display: block;
+        font-size: 1.2rem;
+    }
+    .ai-tools-sidebar .list-group-item {
+        display: inline-block; /* Display categories horizontally */
+        width: auto;
+    }
+    .ai-tools-sidebar .category-link {
+        padding: 8px 15px;
+        border-radius: 20px;
+        margin: 5px;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    .ai-tools-sidebar .category-link:hover,
+    .ai-tools-sidebar .category-link.active {
+        transform: none;
+    }
+    .ai-tools-main-content {
+        margin-left: 0;
+        padding-top: 10px;
+    }
+}
+/* Websites Page Specific Styles */
+.websites-wrapper {
+    display: flex;
+    min-height: 100vh;
+    background-color: #e6f2ff;
+}
+
+.websites-sidebar {
+    width: 280px;
+    background-color: #d6e4ff !important;
+    color: #333;
+    padding: 20px 0;
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.1);
+    position: fixed;
+    height: 100%;
+    overflow-y: auto;
+    padding-top: 70px;
+}
+
+.websites-sidebar .sidebar-header {
+    text-align: center;
+    padding-bottom: 20px;
+    margin-bottom: 20px;
+    border-bottom: 1px solid rgba(0, 86, 179, 0.1);
+}
+
+.websites-sidebar .sidebar-header h4 {
+    color: #003366;
+    font-weight: 600;
+}
+
+.websites-sidebar .list-group-item {
+    background-color: transparent;
+    border: none;
+    padding: 0;
+}
+
+.websites-sidebar .category-link {
+    display: flex;
+    align-items: center;
+    padding: 12px 20px;
+    color: #0056b3;
+    text-decoration: none;
+    transition: all 0.3s ease;
+    border-radius: 0 25px 25px 0;
+    margin-right: 10px;
+}
+
+.websites-sidebar .category-link:hover,
+.websites-sidebar .category-link.active {
+    background-color: #ffffff;
+    color: #0056b3;
+    transform: translateX(5px);
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.1);
+}
+
+.websites-sidebar .category-icon {
+    width: 32px;
+    height: 32px;
+    margin-right: 15px;
+    filter: drop-shadow(0 0 2px rgba(0,0,0,0.2));
+}
+
+.websites-main-content {
+    margin-left: 280px;
+    flex-grow: 1;
+    padding: 20px;
+    background-color: #e6f2ff;
+}
+
+.website-card {
+    border: 1px solid #e0f2f7;
+    background-color: #ffffff;
+    transition: all 0.3s ease;
+}
+
+.website-card:hover {
+    border-color: #90caf9;
+    box-shadow: 0 6px 20px rgba(0, 123, 255, 0.1);
+}
+
+/* Responsive adjustments for Websites page */
+@media (max-width: 992px) {
+    .websites-sidebar {
+        width: 80px;
+        padding-top: 60px;
+    }
+    .websites-sidebar .sidebar-header h4 {
+        display: none;
+    }
+    .websites-sidebar .category-link {
+        justify-content: center;
+        padding: 12px 0;
+    }
+    .websites-sidebar .category-link span {
+        display: none;
+    }
+    .websites-sidebar .category-icon {
+        margin-right: 0;
+    }
+    .websites-main-content {
+        margin-left: 80px;
+    }
+}
+
+@media (max-width: 768px) {
+    .websites-wrapper {
+        flex-direction: column;
+    }
+    .websites-sidebar {
+        position: static;
+        width: 100%;
+        height: auto;
+        padding: 10px 0;
+        box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+        border-radius: 0;
+        padding-top: 10px;
+    }
+    .websites-sidebar .sidebar-header {
+        display: block;
+        border-bottom: none;
+        padding-bottom: 0;
+        margin-bottom: 0;
+    }
+    .websites-sidebar .sidebar-header h4 {
+        display: block;
+        font-size: 1.2rem;
+    }
+    .websites-sidebar .list-group-item {
+        display: inline-block;
+        width: auto;
+    }
+    .websites-sidebar .category-link {
+        padding: 8px 15px;
+        border-radius: 20px;
+        margin: 5px;
+        background-color: rgba(255, 255, 255, 0.1);
+    }
+    .websites-sidebar .category-link:hover,
+    .websites-sidebar .category-link.active {
+        transform: none;
+    }
+    .websites-main-content {
+        margin-left: 0;
+        padding-top: 10px;
+    }
+}
+/* Custom Navbar Styling */
+.custom-navbar {
+    background-color: #001f3f !important; /* Primary blue background */
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08); /* Soft shadow */
+    padding-top: 10px;
+    padding-bottom: 10px;
+}
+
+.custom-navbar .navbar-brand {
+    color: #ffffff !important; /* White for brand */
+    font-weight: 700;
+    font-size: 1.7rem;
+    display: flex;
+    align-items: center;
+}
+
+.custom-navbar .navbar-brand i {
+    color: #ffffff; /* White for icon */
+    margin-right: 8px;
+    font-size: 1.8rem;
+}
+
+.custom-navbar .nav-link {
+    color: #ffffff !important; /* White for links */
+    font-weight: 500;
+    margin: 0 10px;
+    transition: all 0.3s ease;
+    position: relative;
+}
+
+.custom-navbar .nav-link:hover,
+.custom-navbar .nav-link.active {
+    color: #ffffff !important; /* White on hover/active */
+    background-color: #007bff !important; /* Blue background on hover */
+    border-radius: 5px;
+}
+
+.custom-navbar .nav-link.active::after {
+    content: "";
+    position: absolute;
+    left: 50%;
+    transform: translateX(-50%);
+    bottom: -5px;
+    width: 60%;
+    height: 3px;
+    background-color: #ffffff; /* White underline for active link */
+    border-radius: 2px;
+}
+
+.custom-navbar .form-control {
+    border-radius: 20px;
+    border: 1px solid #ced4da;
+    padding: 8px 15px;
+    font-size: 0.95rem;
+}
+
+.custom-navbar .btn-outline-success {
+    color: #ffffff;
+    border-color: #ffffff;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.custom-navbar .btn-outline-success:hover {
+    background-color: #ffffff;
+    color: #ffffff;
+}
+
+.custom-navbar .btn-primary {
+    background-color: #2ecc71; /* Success green for login/logout */
+    border-color: #2ecc71;
+    border-radius: 20px;
+    padding: 8px 20px;
+    transition: all 0.3s ease;
+    color: white;
+}
+
+.custom-navbar .btn-primary:hover {
+    background-color: #27ae60;
+    border-color: #27ae60;
+}
+
+/* Styles for the new login buttons in the header */
+.custom-navbar .btn-outline-primary {
+    color: #ffffff;
+    border-color: #007bff;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.custom-navbar .btn-outline-primary:hover {
+    background-color: #007bff;
+    color: #ffffff;
+    border-color: #007bff;
+}
+
+.custom-navbar .btn-outline-secondary {
+    color: #ffffff !important;
+    border-color: #6c757d;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.custom-navbar .btn-outline-secondary:hover {
+    background-color: #007bff;
+    color: #ffffff !important;
+    border-color: #007bff;
+}
+
+.custom-navbar .btn-outline-dark {
+    color: #ffffff !important;
+    border-color: #343a40;
+    border-radius: 20px;
+    transition: all 0.3s ease;
+}
+
+.custom-navbar .btn-outline-dark:hover {
+    background-color: #007bff;
+    color: #ffffff !important;
+    border-color: #007bff;
+}
+
+/* Responsive adjustments for custom navbar */
+@media (max-width: 991.98px) {
+    .custom-navbar .navbar-nav {
+        text-align: center;
+    }
+    .custom-navbar .nav-link {
+        margin: 5px 0;
+    }
+    .custom-navbar .nav-link.active::after {
+        width: 30%; /* Shorter underline for mobile */
+        bottom: -2px;
+    }
+    .custom-navbar .d-flex {
+        justify-content: center;
+        margin-bottom: 10px;
+    }
+    .custom-navbar .navbar-collapse {
+        padding-bottom: 10px;
+    }
+}
+
+.btn-group.rounded-pill {
+    border-radius: 50rem !important;
+}
+
+.btn-group.rounded-pill .btn:first-child {
+    border-top-left-radius: 50rem;
+    border-bottom-left-radius: 50rem;
+}
+
+.btn-group.rounded-pill .btn:last-child {
+    border-top-right-radius: 50rem;
+    border-bottom-right-radius: 50rem;
+}
+
+/* Authentication Pages (Login, Register) */
+.auth-container {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #4169E1; /* Light grey background */
+}
+
+.auth-card {
+    width: 100%;
+    max-width: 450px; /* Max width for the card */
+    padding: 40px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
+    text-align: center;
+}
+
+.auth-card h2 {
+    color: #34495e;
+    font-weight: 700;
+    margin-bottom: 25px;
+}
+
+.auth-card .form-group {
+    margin-bottom: 20px;
+    text-align: left; /* Align labels and inputs to the left */
+}
+
+.auth-card .form-group label {
+    display: block;
+    margin-bottom: 8px;
+    color: #555;
+    font-weight: 500;
+}
+
+.auth-card .form-group label i {
+    margin-right: 8px;
+    color: #3498db;
+}
+
+.auth-card .form-control,
+.auth-card input[type="text"],
+.auth-card input[type="email"],
+.auth-card input[type="password"] {
+    width: 100%;
+    padding: 12px 15px;
+    border: 1px solid #dcdcdc;
+    border-radius: 8px;
+    font-size: 1rem;
+    transition: border-color 0.3s ease, box-shadow 0.3s ease;
+}
+
+.auth-card .form-control:focus,
+.auth-card input[type="text"]:focus,
+.auth-card input[type="email"]:focus,
+.auth-card input[type="password"]:focus {
+    outline: none;
+    border-color: #3498db;
+    box-shadow: 0 0 0 3px rgba(52, 152, 219, 0.2);
+}
+
+.auth-card .btn {
+    width: 100%;
+    padding: 12px;
+    font-size: 1.1rem;
+    font-weight: 600;
+    letter-spacing: 0.5px;
+}
+
+.auth-card .auth-footer {
+    margin-top: 25px;
+    font-size: 0.95rem;
+    color: #777;
+}
+
+.auth-card .auth-footer a {
+    color: #3498db;
+    font-weight: 500;
+}
+
+.auth-card .alert {
+    margin-bottom: 20px;
+    border-radius: 8px;
+    padding: 12px;
+}
+
+/* Hero Section Background */
+.hero-section {
+    background: linear-gradient(rgba(0,0,0,0.6), rgba(0,0,0,0.6)), url('../images/WhatsApp Image 2026-03-31 at 7.06.47 PM (1).jpeg') no-repeat center center/cover;
+    color: #FFFFFF; /* Pure white text for the hero section */
+    min-height: 80vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+}
+
+.hero-section h1, .hero-section h2, .hero-section h3, .hero-section h4, .hero-section h5, .hero-section h6,
+.hero-section p, .hero-section .lead, .hero-section .text-muted {
+    color: #E5E7EB !important; /* Secondary text light gray, !important to override Bootstrap utilities */
+}
+
+/* Ensure .hero-section .text-primary and .hero-section .text-secondary are also overridden if present */
+/* Specific override for .text-primary within hero-section */
+.hero-section .text-primary {
+    color: #E5E7EB !important;
+}
+
+/* Specific override for .text-secondary within hero-section */
+.hero-section .text-secondary {
+    color: #E5E7EB !important;
+}
+
+.mood-icon.active-mood {
+    color: #4CAF50; /* A green color */
+    transform: scale(1.2);
+    transition: transform 0.2s;
+}
+
+/* Dark Mode Styles */
+html.dark-mode body {
+    background-color: #121212;
+    color: #e0e0e0;
+}
+
+html.dark-mode h1,
+html.dark-mode h2,
+html.dark-mode h3,
+html.dark-mode h4,
+html.dark-mode h5,
+html.dark-mode h6 {
+    color: #ffffff;
+}
+
+html.dark-mode .card,
+html.dark-mode .modal-content,
+html.dark-mode .accordion-item {
+    background-color: #1e1e1e;
+    border-color: #333;
+    color: #e0e0e0;
+}
+
+html.dark-mode .accordion-button {
+    background-color: #2c3e50;
+    color: #ffffff;
+}
+
+html.dark-mode .accordion-button:not(.collapsed)::after,
+html.dark-mode .accordion-button::after {
+    filter: brightness(0) invert(1);
+}
+
+html.dark-mode .card p,
+html.dark-mode .card .text-muted,
+html.dark-mode .modal-body p,
+html.dark-mode .list-group-item,
+html.dark-mode .accordion-body {
+    color: #adb5bd !important;
+}
+
+html.dark-mode .list-group-item {
+    background-color: #1e1e1e;
+    border-color: #333;
+}
+
+html.dark-mode .custom-navbar {
+    background-color: #001a33 !important;
+}
+
+html.dark-mode .sidebar,
+html.dark-mode .top-header,
+html.dark-mode .auth-card,
+html.dark-mode .morning-booster-card,
+html.dark-mode .login-container {
+    background-color: #1e1e1e;
+    box-shadow: 0 2px 15px rgba(0, 0, 0, 0.3);
+}
+
+html.dark-mode .sidebar-nav a {
+    color: #adb5bd;
+}
+
+html.dark-mode .sidebar-nav a:hover {
+    background-color: #2c3e50;
+    color: #ffffff;
+}
+
+html.dark-mode .sidebar-nav a.active {
+    background-color: #3498db;
+    color: #ffffff;
+}
+
+html.dark-mode .header-search input {
+    background-color: #2c3e50;
+    border-color: #444;
+    color: #e0e0e0;
+}
+
+html.dark-mode .header-actions i {
+    color: #adb5bd;
+}
+
+html.dark-mode .header-actions i:hover {
+    color: #ffffff;
+}
+
+html.dark-mode .table {
+    color: #e0e0e0;
+}
+
+html.dark-mode .table-striped>tbody>tr:nth-of-type(odd)>* {
+    background-color: rgba(255, 255, 255, 0.05);
+    color: #e0e0e0;
+}
+
+html.dark-mode .table-hover>tbody>tr:hover>* {
+    background-color: rgba(255, 255, 255, 0.075);
+    color: #e0e0e0;
+}
+
+html.dark-mode .form-control,
+html.dark-mode .form-select {
+    background-color: #2c3e50;
+    color: #e0e0e0;
+    border-color: #444;
+}
+
+html.dark-mode .form-control::placeholder {
+    color: #888;
+}
+
+html.dark-mode .hero-section {
+    background: linear-gradient(rgba(0,0,0,0.7), rgba(0,0,0,0.7)), url('/edusynch/frontend/images/pexels-julia-m-cameron-4144923.jpg') no-repeat center center/cover;
+}
+
+html.dark-mode .btn-close {
+    filter: invert(1) grayscale(100%) brightness(200%);
+}
+
+html.dark-mode a {
+    color: #87ceeb; /* Sky blue for links in dark mode */
+}
+
+html.dark-mode a:hover {
+    color: #add8e6;
+}

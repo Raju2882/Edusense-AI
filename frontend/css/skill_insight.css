@@ -1,0 +1,304 @@
+/* skill_insight.css */
+
+body {
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background-color: #f0f8ff; /* Light blue background */
+    color: #333;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0;
+}
+
+.skill-insight-container {
+    max-width: 2000px;
+    margin: 40px auto;
+    padding: 20px;
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+    animation: fadeIn 0.8s ease-out;
+}
+
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+/* Search Section */
+.search-section {
+    position: relative;
+    margin: 0 auto 30px auto; /* Center the search bar */
+    max-width: 60%; /* Reduce the width of the search bar */
+}
+
+#skill-search-input {
+    width: 100%;
+    padding: 15px 20px;
+    border: 1px solid #e0e6ea;
+    border-radius: 25px;
+    font-size: 1.1em;
+    outline: none;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.05);
+}
+
+#skill-search-input:focus {
+    border-color: #5a9bd4; /* A shade of blue */
+    box-shadow: 0 4px 12px rgba(90, 155, 212, 0.2);
+}
+
+/* Suggestions Container */
+.suggestions-container {
+    position: absolute;
+    top: 100%; /* Position below the input */
+    left: 0;
+    right: 0;
+    background-color: #fff;
+    border: 1px solid #e0e6ea;
+    border-top: none;
+    border-radius: 0 0 12px 12px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.1);
+    z-index: 10;
+    max-height: 250px;
+    overflow-y: auto;
+    display: none; /* Hidden by default */
+}
+
+.suggestions-container.active {
+    display: block; /* Show when active */
+}
+
+.suggestion-item {
+    padding: 12px 20px;
+    cursor: pointer;
+    font-size: 1em;
+    color: #555;
+    transition: background-color 0.2s ease;
+}
+
+.suggestion-item:hover {
+    background-color: #eaf3f8; /* Light blue hover */
+    color: #2a7da6;
+}
+
+/* Default Skill Cards Grid */
+.skill-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr); /* 4 cards per row */
+    gap: 25px; /* Increased gap for bigger cards */
+    margin-bottom: 30px;
+}
+
+.skill-card {
+    background-color: #fff;
+    border-radius: 10px;
+    padding: 30px; /* Increased padding to make cards bigger */
+    text-align: center;
+    cursor: pointer;
+    transition: transform 0.2s ease, box-shadow 0.2s ease, background-color 0.3s ease;
+    border: 1px solid #e0e6ea;
+    box-shadow: 0 2px 5px rgba(0,0,0,0.04);
+}
+
+.skill-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 6px 15px rgba(0,0,0,0.08);
+    background-color: #f5f5f5; /* Light gray on hover */
+}
+
+.skill-card-title {
+    font-size: 1.1em;
+    font-weight: 600;
+    color: #333;
+    margin: 0 0 8px 0;
+}
+
+.skill-card-description {
+    font-size: 0.85em;
+    color: #777;
+    margin: 0;
+}
+
+/* Skill Insight Results */
+.skill-insight-results {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 25px;
+    justify-content: center; /* Center cards when fewer items */
+    min-height: 200px; /* To prevent layout shift */
+}
+
+.no-results-message {
+    text-align: center;
+    width: 100%;
+    font-size: 1.2em;
+    color: #777;
+    margin-top: 50px;
+}
+
+/* Insight Card */
+.insight-card {
+    background-color: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 4px 15px rgba(0, 0, 0, 0.08);
+    padding: 25px;
+    width: calc(50% - 25px); /* Two cards per row */
+    box-sizing: border-box;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    border-left: 5px solid #5a9bd4; /* Blue accent on the left */
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+}
+
+.insight-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+}
+
+.card-title {
+    font-size: 1.8em;
+    font-weight: 700;
+    color: #2a7da6; /* Darker blue for title */
+    margin-bottom: 15px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+
+.card-title i {
+    color: #5a9bd4;
+    font-size: 1.2em;
+}
+
+.card-item {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    font-size: 0.95em;
+    color: #444;
+}
+
+.card-item strong {
+    color: #333;
+    min-width: 120px; /* Align labels */
+}
+
+.card-item i {
+    color: #5a9bd4;
+    font-size: 1.1em;
+    line-height: 1.5; /* Align icon with text */
+}
+
+.tag-list {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 5px;
+}
+
+.tag {
+    background-color: #eaf3f8; /* Light blue tag background */
+    color: #2a7da6; /* Darker blue text */
+    padding: 5px 12px;
+    border-radius: 20px;
+    font-size: 0.85em;
+    font-weight: 600;
+}
+
+.website-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.website-card {
+    background-color: #f0f8ff; /* Very light blue */
+    border: 1px solid #cceeff;
+    padding: 8px 15px;
+    border-radius: 8px;
+    text-decoration: none;
+    color: #2a7da6;
+    font-size: 0.9em;
+    font-weight: 500;
+    transition: background-color 0.2s ease, border-color 0.2s ease;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.website-card:hover {
+    background-color: #cceeff;
+    border-color: #99ddff;
+    color: #1a5e7e;
+}
+
+.website-card i {
+    color: #5a9bd4;
+}
+
+.ai-tool-card-container {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    margin-top: 10px;
+}
+
+.ai-tool-card {
+    background-color: #e0f2f7; /* Slightly darker light blue */
+    border: 1px solid #b3e0ed;
+    padding: 8px 15px;
+    border-radius: 8px;
+    color: #2a7da6;
+    font-size: 0.9em;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+.ai-tool-card i {
+    color: #5a9bd4;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+    .skill-cards-grid {
+        grid-template-columns: repeat(2, 1fr); /* 2 cards on tablets */
+    }
+
+    .insight-card {
+        width: calc(100% - 25px); /* One card per row on smaller desktops/tablets */
+    }
+}
+
+@media (max-width: 768px) {
+    .insight-card {
+        width: 100%; /* One card per row */
+    }
+    .skill-insight-container {
+        margin: 20px auto;
+        padding: 15px;
+    }
+    #skill-search-input {
+        font-size: 1em;
+        padding: 12px 18px;
+    }
+    .card-title {
+        font-size: 1.6em;
+    }
+    .card-item {
+        font-size: 0.9em;
+    }
+    .search-section {
+        max-width: 100%; /* Full width on mobile */
+    }
+    .skill-cards-grid {
+        grid-template-columns: 1fr; /* 1 card per row on mobile */
+    }
+}
+
+/* Optional: Font Awesome for icons */
+/* You would need to include Font Awesome in your header.php or directly in skill_insight_search.php */
+/* <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css"> */

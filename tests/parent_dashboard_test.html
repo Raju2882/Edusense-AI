@@ -1,0 +1,158 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parent Dashboard Test</title>
+</head>
+<body>
+    <h1>Parent Dashboard Test</h1>
+
+    <div id="test-results"></div>
+
+    <script>
+        const resultsContainer = document.getElementById('test-results');
+        let testsPassed = 0;
+        let testsFailed = 0;
+        const testQueue = [];
+
+        async function runTest(testName, testFunction) {
+            try {
+                await testFunction();
+                resultsContainer.innerHTML += `<p style="color: green;">[PASS] ${testName}</p>`;
+                testsPassed++;
+            } catch (error) {
+                resultsContainer.innerHTML += `<p style="color: red;">[FAIL] ${testName}: ${error.message}</p>`;
+                console.error(error);
+                testsFailed++;
+            }
+        }
+
+        async function runAllTests() {
+            for (const test of testQueue) {
+                await runTest(test.testName, test.testFunction);
+            }
+
+            // Final results
+            resultsContainer.innerHTML += `
+                <hr>
+                <p><strong>Total Tests: ${testsPassed + testsFailed}</strong></p>
+                <p style="color: green;">Passed: ${testsPassed}</p>
+                <p style="color: red;">Failed: ${testsFailed}</p>
+            `;
+        }
+        
+        function addTest(testName, testFunction) {
+            testQueue.push({ testName, testFunction });
+        }
+
+        function loadScript(src) {
+            return new Promise((resolve, reject) => {
+                // Remove existing script
+                const existingScript = document.querySelector('script[src="../frontend/js/parent_dashboard.js"]');
+                if (existingScript) {
+                    existingScript.remove();
+                }
+                const script = document.createElement('script');
+                script.src = src;
+                script.onload = () => resolve();
+                script.onerror = () => reject(new Error(`Script load error for ${src}`));
+                document.body.appendChild(script);
+            });
+        }
+        
+        // --- Test Cases ---
+
+        addTest('should NOT fetch data if parent-dashboard-container is not present', async () => {
+            let fetchCalled = false;
+            window.fetch = () => { fetchCalled = true; };
+            document.body.innerHTML += '<div id="other-container"></div>';
+            await loadScript('../frontend/js/parent_dashboard.js');
+            if (fetchCalled) {
+                throw new Error('Fetch was called unexpectedly.');
+            }
+        });
+        
+        addTest('should fetch data when parent-dashboard-container is present', async () => {
+            let fetchCalled = false;
+            window.fetch = () => {
+                fetchCalled = true;
+                return Promise.resolve({
+                    json: () => Promise.resolve({
+                        success: true,
+                        data: {
+                            today_summary: {}, insight_cards: {}, charts: { weekly_study_time_labels: [], weekly_study_time_data: [] }, missed_alerts: [],
+                            weekly_summary: {}, ai_insights: [], parent_suggestions: [], task_summary: { completed: [], incomplete: [] }
+                        }
+                    })
+                });
+            };
+            window.Chart = function() { return { destroy: function() {} }; };
+
+            document.body.innerHTML += `
+                <div class="parent-dashboard-container">
+                    <canvas id="weeklyStudyChart"></canvas>
+                    <div id="aiInsightsContent"></div>
+                    <ul id="completed-tasks-list"></ul>
+                    <ul id="incomplete-tasks-list"></ul>
+                </div>
+            `;
+            
+            await loadScript('../frontend/js/parent_dashboard.js');
+            
+            // Allow for macrotask queue to clear (for the fetch promise)
+            await new Promise(resolve => setTimeout(resolve, 0));
+
+            if (!fetchCalled) {
+                throw new Error('Fetch was not called when it should have been.');
+            }
+        });
+
+        addTest('should render task summary when data is available', async () => {
+            const mockData = {
+                success: true,
+                data: {
+                    task_summary: {
+                        completed: [{ title: 'Completed Task 1' }],
+                        incomplete: [{ title: 'Incomplete Task 1' }, { title: 'Incomplete Task 2' }]
+                    },
+                    today_summary: {}, insight_cards: {}, charts: { weekly_study_time_labels: [], weekly_study_time_data: [] }, missed_alerts: [],
+                    weekly_summary: {}, ai_insights: [], parent_suggestions: []
+                }
+            };
+            window.fetch = () => Promise.resolve({ json: () => Promise.resolve(mockData) });
+            window.Chart = function() { return { destroy: function() {} }; };
+
+            document.body.innerHTML += `
+                <div class="parent-dashboard-container">
+                    <canvas id="weeklyStudyChart"></canvas>
+                    <div id="aiInsightsContent"></div>
+                    <ul id="completed-tasks-list"></ul>
+                    <ul id="incomplete-tasks-list"></ul>
+                </div>
+            `;
+
+            await loadScript('../frontend/js/parent_dashboard.js');
+            
+            // Allow for macrotask queue to clear
+            await new Promise(resolve => setTimeout(resolve, 0));
+
+            const completedList = document.getElementById('completed-tasks-list');
+            const incompleteList = document.getElementById('incomplete-tasks-list');
+
+            if (completedList.children.length !== 1) {
+                throw new Error(`Expected 1 completed task, but found ${completedList.children.length}`);
+            }
+            if (completedList.children[0].textContent !== 'Completed Task 1') {
+                throw new Error(`Incorrect completed task text: ${completedList.children[0].textContent}`);
+            }
+            if (incompleteList.children.length !== 2) {
+                throw new Error(`Expected 2 incomplete tasks, but found ${incompleteList.children.length}`);
+            }
+        });
+        
+        runAllTests();
+
+    </script>
+</body>
+</html>

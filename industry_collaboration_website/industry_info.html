@@ -1,0 +1,40 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Enter Industry Information - Industry Collaboration Hub</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <header>
+        <h1>Industry Collaboration Hub</h1>
+        <nav>
+            <a href="index.html">Home</a>
+            <a href="login.html">Login</a>
+            <a href="industry_info.html">Enter Industry Info</a>
+        </nav>
+    </header>
+    <main>
+        <section id="industry-info">
+            <h2>Enter Your Industry Information</h2>
+            <form action="#" method="post">
+                <label for="product_name">Product Name:</label>
+                <input type="text" id="product_name" name="product_name" required>
+
+                <label for="quantity">Quantity:</label>
+                <input type="number" id="quantity" name="quantity" min="1" required>
+
+                <label for="manufacture_date">Manufacture Date:</label>
+                <input type="date" id="manufacture_date" name="manufacture_date" required>
+
+                <button type="submit" class="btn">Submit Information</button>
+            </form>
+        </section>
+    </main>
+    <footer>
+        <p>&copy; 2023 Industry Collaboration Hub. All rights reserved.</p>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>

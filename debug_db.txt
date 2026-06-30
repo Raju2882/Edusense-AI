@@ -1,0 +1,35 @@
+Attempting to insert plan for student_id: 3
+Exam Name: SSC CGL
+Exam Date: 2025-12-31
+SUCCESS: Inserted plan with ID: 1
+
+Attempting to insert plan for student_id: 3
+Exam Name: UPSC
+Exam Date: 2026-01-01
+SUCCESS: Inserted plan with ID: 2
+
+Attempting to insert plan for student_id: 8
+Exam Name: SSC CGL
+Exam Date: 2026-01-01
+SUCCESS: Inserted plan with ID: 3
+
+Attempting to insert plan for student_id: 8
+Exam Name: SSC CGL
+Exam Date: 2026-01-01
+SUCCESS: Inserted plan with ID: 4
+
+Attempting to insert plan for student_id: 3
+Exam Name: SSC CGL
+Exam Date: 2026-07-29
+SUCCESS: Inserted plan with ID: 5
+
+Attempting to insert plan for student_id: 10
+Exam Name: SSC CGL
+Exam Date: 2026-04-01
+SUCCESS: Inserted plan with ID: 8
+
+Attempting to insert plan for student_id: 10
+Exam Name: SSC CGL
+Exam Date: 2026-04-09
+SUCCESS: Inserted plan with ID: 9
+

@@ -1,0 +1,1 @@
+<?php // Empty index file to help Apache recognize the directory as a PHP script directory ?>

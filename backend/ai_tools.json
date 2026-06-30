@@ -1,0 +1,11 @@
+[
+  { "category":"coding", "name":"GitHub Copilot", "url":"https://github.com/features/copilot/", "desc":"AI coding assistant that helps you write code faster and smarter.", "logo":"frontend/img/ai-icons/github-copilot.png" },
+  { "category":"productivity", "name":"Notion AI", "url":"https://www.notion.so/product/ai", "desc":"Boosts productivity by summarizing notes, brainstorming ideas, and drafting content.", "logo":"frontend/img/ai-icons/notion-ai.png" },
+  { "category":"doubt_solving", "name":"ChatGPT", "url":"https://chat.openai.com/", "desc":"Generative AI for answering questions, generating text, and creative writing.", "logo":"frontend/img/ai-icons/chatgpt.png" },
+  { "category":"presentation", "name":"Gamma", "url":"https://gamma.app/", "desc":"Creates stunning presentations and documents in seconds using AI.", "logo":"frontend/img/ai-icons/gamma.png" },
+  { "category":"research", "name":"Elicit", "url":"https://elicit.org/", "desc":"An AI research assistant that helps you find relevant papers, extract key claims, and summarize findings.", "logo":"frontend/img/ai-icons/elicit.png" },
+  { "category":"design", "name":"Canva AI", "url":"https://www.canva.com/ai-features/", "desc":"AI-powered design tools for creating stunning visuals, presentations, and social media content.", "logo":"frontend/img/ai-icons/canva-ai.png" },
+  { "category":"learning", "name":"Duolingo Max", "url":"https://www.duolingo.com/duolingo-max", "desc":"Learn languages faster with AI-powered explanations and role-playing scenarios.", "logo":"frontend/img/ai-icons/duolingo-max.png" },
+  { "category":"coding", "name":"Tabnine", "url":"https://www.tabnine.com/", "desc":"AI code completion assistant for various programming languages.", "logo":"frontend/img/ai-icons/tabnine.png" },
+  { "category":"productivity", "name":"Fireflies.ai", "url":"https://fireflies.ai/", "desc":"AI assistant that transcribes, summarizes, and analyzes your meetings.", "logo":"frontend/img/ai-icons/fireflies-ai.png" }
+]

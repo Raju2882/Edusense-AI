@@ -1,0 +1,56 @@
+/* frontend/css/scholarship.css */
+
+#scholarships-section {
+    padding: 60px 0;
+    background-color: #f8f9fa; /* Light background for the section */
+}
+
+#scholarships-section .form-label {
+    font-size: 0.9rem;
+    color: #495057;
+}
+
+#scholarship-filter-form {
+    border: 1px solid #dee2e6;
+}
+
+.scholarship-card {
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    background-color: #ffffff;
+}
+
+.scholarship-card:hover {
+    transform: translateY(-5px);
+    box-shadow: 0 8px 25px rgba(0, 0, 0, 0.1) !important;
+}
+
+.scholarship-card .card-title {
+    color: #0056b3; /* A nice blue for titles */
+}
+
+.scholarship-card .last-date .badge {
+    font-size: 0.9rem;
+    padding: 6px 10px;
+}
+
+.btn-primary-green {
+    background-color: #28a745;
+    border-color: #28a745;
+    color: white;
+}
+
+.btn-primary-green:hover {
+    background-color: #218838;
+    border-color: #1e7e34;
+}
+
+.btn-primary-blue {
+    background-color: #007bff;
+    border-color: #007bff;
+    color: white;
+}
+
+.btn-primary-blue:hover {
+    background-color: #0069d9;
+    border-color: #0062cc;
+}

@@ -1,0 +1,63 @@
+/* frontend/css/focus_timer.css */
+
+.timer-card {
+    background-color: #ffffff;
+    border-radius: 15px;
+    padding: 2rem;
+}
+
+.timer-display-wrapper {
+    background-color: #f0f8ff; /* AliceBlue */
+    border-radius: 50%;
+    width: 250px;
+    height: 250px;
+    margin: 2rem auto;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    border: 8px solid #0d6efd;
+    box-shadow: 0 0 20px rgba(13, 110, 253, 0.3);
+}
+
+.timer-display {
+    font-size: 4.5rem;
+    font-weight: 700;
+    color: #2c3e50;
+    font-family: 'Poppins', sans-serif;
+}
+
+.session-status {
+    font-size: 1.2rem;
+    font-weight: 500;
+    padding: 0.5rem 1rem;
+    border-radius: 20px;
+    display: inline-block;
+    color: #fff;
+}
+
+.status-ready {
+    background-color: #6c757d; /* Secondary */
+}
+
+.status-running {
+    background-color: #198754; /* Success */
+}
+
+.status-paused {
+    background-color: #ffc107; /* Warning */
+    color: #000;
+}
+
+.status-completed, .status-stopped {
+    background-color: #0dcaf0; /* Info */
+    color: #000;
+}
+
+.timer-controls .btn {
+    margin: 0 0.5rem;
+    min-width: 120px;
+}
+
+#completion-message h4 {
+    font-weight: bold;
+}

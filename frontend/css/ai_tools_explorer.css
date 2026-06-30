@@ -1,0 +1,337 @@
+@import url('https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap');
+
+:root {
+    --primary-blue: #0056b3;       /* A strong, dark blue for primary actions and highlights */
+    --light-blue: #e6f2ff;       /* A very light blue, e.g. for hover states */
+    --dark-blue: #003366;        /* A very dark blue for headings and important text */
+    --text-color: #333333;        /* Standard dark text for readability */
+    --light-text-color: #555555;  /* Slightly lighter text for descriptions and icons */
+    --sidebar-background: #d6e4ff; /* A slightly darker light blue for the sidebar */
+    --background-color: #e6f2ff;   /* Main content background */
+    --card-background: #ffffff;    /* White for cards to make them pop */
+    --border-color: #cce0ff;       /* A light blue border color */
+    --shadow-light: rgba(0, 0, 0, 0.05);
+    --shadow-medium: rgba(0, 0, 0, 0.1);
+    --hover-scale: 1.03;
+    --transition-speed: 0.3s;
+}
+
+body {
+    font-family: 'Inter', sans-serif;
+    color: var(--text-color);
+    background-color: var(--background-color);
+    line-height: 1.6;
+    margin: 0;
+}
+
+.ai-tools-explorer-container {
+    display: flex;
+    min-height: 100vh; /* Ensure full height */
+}
+
+/* Sidebar Styling */
+.sidebar {
+    width: 280px; /* Fixed width */
+    flex-shrink: 0; /* Prevent sidebar from shrinking */
+    background-color: var(--sidebar-background);
+    padding: 20px 0;
+    box-shadow: 2px 0 5px var(--shadow-light);
+    position: sticky; /* Make sidebar sticky */
+    top: 0; /* Stick to the top */
+    height: 100vh; /* Full viewport height */
+    overflow-y: auto; /* Enable scrolling for long content */
+    border-right: 1px solid var(--border-color);
+}
+
+.sidebar nav ul {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+}
+
+.category-item {
+    display: flex;
+    align-items: center;
+    padding: 15px 20px;
+    cursor: pointer;
+    font-weight: 600;
+    color: var(--dark-blue);
+    transition: background-color var(--transition-speed), color var(--transition-speed), transform var(--transition-speed);
+    border-left: 5px solid transparent; /* For active highlight */
+}
+
+.category-item:hover {
+    background-color: var(--card-background); /* White background on hover */
+    color: var(--primary-blue);
+    transform: translateX(5px);
+}
+
+.category-item.active {
+    background-color: var(--card-background); /* White background when active */
+    color: var(--primary-blue);
+    border-left-color: var(--primary-blue);
+}
+
+.category-icon {
+    margin-right: 15px;
+    font-size: 1.2em;
+}
+
+/* Main Content Styling */
+.main-content {
+    flex-grow: 1; /* Allow content to take remaining space */
+    padding: 40px;
+    background-color: var(--background-color);
+}
+
+.main-heading {
+    font-size: 2.5em;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 30px;
+    text-align: center;
+}
+
+/* Search Bar */
+.search-bar-container {
+    position: relative;
+    max-width: 600px;
+    margin: 0 auto 40px auto;
+}
+
+.search-input {
+    width: 100%;
+    padding: 15px 20px 15px 50px;
+    border: 1px solid var(--border-color);
+    border-radius: 30px;
+    background-color: var(--card-background);
+    font-size: 1.1em;
+    box-shadow: 0 2px 5px var(--shadow-light);
+    transition: all var(--transition-speed);
+}
+
+.search-input:focus {
+    outline: none;
+    border-color: var(--primary-blue);
+    box-shadow: 0 0 0 4px rgba(0, 86, 179, 0.2);
+}
+
+.search-icon {
+    position: absolute;
+    left: 20px;
+    top: 50%;
+    transform: translateY(-50%);
+    color: var(--light-text-color);
+    font-size: 1.1em;
+}
+
+/* Tool Cards Grid */
+.tool-cards-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+    gap: 30px;
+    padding-top: 20px;
+}
+
+
+/* Animations */
+@keyframes fadeIn {
+    from { opacity: 0; transform: translateY(20px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+@keyframes fadeOut {
+    from { opacity: 1; transform: translateY(0); }
+    to { opacity: 0; transform: translateY(20px); }
+}
+
+.tool-card {
+    background-color: var(--card-background);
+    border-radius: 15px;
+    box-shadow: 0 5px 15px var(--shadow-light);
+    padding: 25px;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+    transition: transform var(--transition-speed) ease, box-shadow var(--transition-speed) ease;
+    border: 1px solid transparent;
+    position: relative; /* For bookmark icon */
+    opacity: 0; /* Hidden by default, will be animated by fade-in */
+    animation-fill-mode: forwards; /* Keep the end state of the animation */
+}
+
+.tool-card.fade-in {
+    animation: fadeIn 0.3s ease-out forwards;
+}
+
+.tool-card.fade-out {
+    animation: fadeOut 0.3s ease-in forwards;
+}
+
+.tool-card:hover {
+    transform: translateY(-5px) scale(var(--hover-scale));
+    box-shadow: 0 8px 25px var(--shadow-medium);
+    border-color: var(--primary-blue);
+}
+
+.card-icon {
+    font-size: 2.5em;
+    color: var(--primary-blue);
+    margin-bottom: 15px;
+}
+
+.card-logo {
+    width: 50px;   /* Adjust size as needed */
+    height: 50px;  /* Adjust size as needed */
+    object-fit: contain; /* Ensures the entire logo is visible */
+    margin-bottom: 15px;
+}
+
+.card-title {
+    font-size: 1.5em;
+    font-weight: 700;
+    color: var(--dark-blue);
+    margin-bottom: 10px;
+}
+
+.card-description {
+    font-size: 0.95em;
+    color: var(--light-text-color);
+    margin-bottom: 20px;
+    flex-grow: 1; /* Ensures description takes available space */
+}
+
+.try-now-btn {
+    background-color: var(--primary-blue);
+    color: white;
+    padding: 10px 20px;
+    border-radius: 25px;
+    text-decoration: none;
+    font-weight: 600;
+    transition: background-color var(--transition-speed), transform var(--transition-speed);
+    align-self: flex-end; /* Align button to bottom right */
+}
+
+.try-now-btn:hover {
+    background-color: var(--dark-blue); /* Darker blue on hover */
+    transform: translateY(-2px);
+}
+
+.no-results-message {
+    text-align: center;
+    font-size: 1.2em;
+    color: var(--light-text-color);
+    margin-top: 50px;
+}
+
+/* Bookmark Button (Extra Feature) */
+.bookmark-btn {
+    position: absolute;
+    top: 15px;
+    right: 15px;
+    background: none;
+    border: none;
+    font-size: 1.4em;
+    color: var(--light-text-color);
+    cursor: pointer;
+    transition: color var(--transition-speed), transform var(--transition-speed);
+}
+
+.bookmark-btn:hover {
+    color: var(--primary-blue);
+    transform: scale(1.1);
+}
+
+.bookmark-btn.bookmarked {
+    color: var(--primary-blue); /* Or a different color when bookmarked */
+    animation: bookmarkPop 0.3s ease-out;
+}
+
+@keyframes bookmarkPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.2); }
+    100% { transform: scale(1); }
+}
+
+
+/* Responsive Design */
+@media (max-width: 992px) {
+    .ai-tools-explorer-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        height: auto;
+        position: static; /* No longer sticky on small screens */
+        box-shadow: 0 2px 5px var(--shadow-light);
+        border-right: none;
+        border-bottom: 1px solid var(--border-color);
+    }
+
+    .sidebar nav ul {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 10px;
+    }
+
+    .category-item {
+        flex-grow: 1;
+        max-width: 200px;
+        justify-content: center;
+        border-left: none; /* Remove left border highlight */
+        border-bottom: 3px solid transparent; /* Use bottom border for highlight */
+    }
+
+    .category-item.active {
+        border-bottom-color: var(--primary-blue);
+        background-color: var(--light-blue);
+    }
+
+    .category-item:hover {
+        transform: translateY(0); /* Remove vertical transform on hover for small screens */
+    }
+
+    .main-content {
+        padding: 20px;
+    }
+
+    .main-heading {
+        font-size: 2em;
+    }
+
+    .search-bar-container {
+        max-width: 100%;
+    }
+
+    .tool-cards-grid {
+        grid-template-columns: 1fr; /* Single column on very small screens */
+    }
+}
+
+@media (max-width: 576px) {
+    .main-heading {
+        font-size: 1.8em;
+    }
+
+    .search-input {
+        font-size: 1em;
+        padding: 12px 15px 12px 45px;
+    }
+
+    .search-icon {
+        left: 15px;
+        font-size: 1em;
+    }
+
+    .category-item {
+        padding: 10px 15px;
+        font-size: 0.9em;
+    }
+
+    .category-icon {
+        margin-right: 10px;
+        font-size: 1em;
+    }
+}
